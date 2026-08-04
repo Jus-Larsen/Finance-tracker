@@ -1,6 +1,5 @@
 import json
 title = "expense tracker".upper()
-user_input = ("")
 
 
 def save_data(income, expense):
@@ -18,6 +17,15 @@ def load_data():
         income = {}
         expense = {}
     return income, expense
+
+
+def get_valid_amount(prompt):
+    while True:
+        try:
+            amount = float(input(prompt))
+            return amount
+        except ValueError:
+            print("That's not a valid number, try again ")
 
 
 income, expense = load_data()
@@ -42,14 +50,14 @@ def get_balance(income, expense):
 
 while True:
     print(title.center(20, "="))
-    print("expense   - view espenses")
+    print("expense   - view expenses")
     print("income    - view income")
     print("addexp    - add expense")
     print("addinc    - add income")
     print("balance   - show current balance")
     print("exit      - quit program")
 
-    user_input = input("Chose an option: ")
+    user_input = input("Choose an option: ")
 
     if user_input == "expense":
         print(expense)
@@ -60,13 +68,13 @@ while True:
         break
     elif user_input == "addinc":
         source_name = input("What is the income source ?: ")
-        amount = float(input("What is the amount ?: "))
+        amount = get_valid_amount("What is the amount ?: ")
         add_income(income, source_name, amount)
         save_data(income, expense)
         print(income)
     elif user_input == "addexp":
         expense_name = input("What is the expense name ?: ")
-        amount = float(input("What is the amount ?: "))
+        amount = get_valid_amount("What is the amount ?: ")
         add_expense(expense, expense_name, amount)
         save_data(income, expense)
         print(expense)
